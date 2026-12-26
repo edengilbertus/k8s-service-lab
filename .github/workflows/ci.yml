@@ -9,9 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  lab:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -20,6 +20,12 @@ jobs:
           cache: false
       - run: shellcheck -x -P scripts scripts/*.sh
       - run: make test-app
+
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
       - uses: helm/kind-action@v1.15.2
         with:
           version: v0.33.0

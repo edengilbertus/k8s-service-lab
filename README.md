@@ -1,5 +1,7 @@
 # Kubernetes Service troubleshooting lab
 
+> **Status:** still being tested. Not ready for workshops yet.
+
 The pods are healthy and ready, but nothing can reach the API through its
 Service. Find out why, and fix it.
 
