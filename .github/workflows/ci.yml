@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: app/go.mod
+          cache: false
+      - run: shellcheck -x -P scripts scripts/*.sh
+      - run: make test-app
+      - uses: helm/kind-action@v1.15.2
+        with:
+          version: v0.33.0
+          kubectl_version: v1.37.0
+          install_only: true
+      - run: make setup
+      - run: make test-lab
+      - name: Show cluster state on failure
+        if: failure()
+        run: |
+          kubectl --context kind-service-lab -n service-lab get all,endpointslices -o wide || true
+          kubectl --context kind-service-lab -n service-lab describe pods || true
+          kubectl --context kind-service-lab -n service-lab logs -l app=greeter-api --tail=50 || true

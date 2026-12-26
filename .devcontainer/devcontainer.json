@@ -1,0 +1,13 @@
+{
+  "name": "Kubernetes Service lab",
+  "image": "mcr.microsoft.com/devcontainers/go:2.3.7-1.27-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+      "version": "1.37.0",
+      "helm": "none",
+      "minikube": "none"
+    }
+  },
+  "postCreateCommand": "go install sigs.k8s.io/kind@v0.33.0"
+}
